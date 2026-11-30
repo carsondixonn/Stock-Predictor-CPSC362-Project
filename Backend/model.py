@@ -7,6 +7,7 @@ from sklearn.preprocessing import StandardScaler
 import yfinance as yf
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
 #for database
@@ -60,6 +61,11 @@ def ticker_search_js():
 @app.get("/portfolio.html", include_in_schema=False)
 def portfolio_page():
     return FileResponse(BASE_DIR / "portfolio.html")
+
+# Home page pictures (stonks.jpg and not-stonks.jpg live in the "images" folder).
+# The folder is created if missing so the server can still start.
+(BASE_DIR / "images").mkdir(exist_ok=True)
+app.mount("/images", StaticFiles(directory=BASE_DIR / "images"), name="images")
 
 
 # ---------------------------------------------------------------------------

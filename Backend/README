@@ -9,3 +9,14 @@ py -m pip install "pwdlib[argon2]"
 
 Once installed, go to command prompt and navigate to the path that has model.py. Then, run this command: uvicorn model:app --reload
 Once running, click the local host link that comes up. Then add /docs to the end of it to get to the fastAPI.
+
+
+
+
+
+
+Prediction Model
+- Have user input TIKR symbol ex AMD, NVDA, TSLA
+- User can have an option of how long to predict ahead based on the interval of either 1 month, 1 day, 1 week, or 1 year
+- User has an option of a horizon, user can input a number and predict a precise day or week based of number for example if user inputs 2 user can predict 2 days, weeks, month, or year.
+- User can input a start or end date, for example 01/21/2014 to pick and choose certain dates to start pulling information from if they want to choose speciifc time to predict

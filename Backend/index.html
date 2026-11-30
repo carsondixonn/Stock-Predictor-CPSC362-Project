@@ -6,16 +6,30 @@
     <title>Home</title>
     <link rel="stylesheet" href="index.css">
 </head>
-<body>
+<body class="home">
 
-    <h1>Stock Predictor</h1>
-    <p>Predict future stock prices from historical data.</p>
+    <div class="home-layout">
 
-    <ul>
-        <li><a id="authLink" href="login.html">Login</a></li>
-        <li><a href="model.html">Prediction Model</a></li>
-        <li><a href="portfolio.html">My Portfolio</a></li>
-    </ul>
+        <figure class="home-side">
+            <img src="images/stonks.jpg" alt="Stonks meme man in front of a rising stock chart">
+        </figure>
+
+        <main class="home-main">
+            <h1>Stock Predictor</h1>
+            <p>Predict future stock prices from historical data.</p>
+
+            <ul>
+                <li><a id="authLink" href="login.html">Login</a></li>
+                <li><a href="model.html">Prediction Model</a></li>
+                <li><a href="portfolio.html">My Portfolio</a></li>
+            </ul>
+        </main>
+
+        <figure class="home-side">
+            <img src="images/not-stonks.jpg" alt="Not-stonks meme man in front of a falling stock chart">
+        </figure>
+
+    </div>
 
     <script src="auth.js"></script>
 </body>

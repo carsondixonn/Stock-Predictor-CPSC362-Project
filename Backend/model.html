@@ -24,14 +24,14 @@
             <option value="yearly">Yearly</option>
         </select><br>
 
-        <label for="Horizon">Horizon</label><br>
-        <input type="text" id="Horizon" name="Horizon">
+        <label for="Horizon">Horizon (how many intervals ahead to predict)</label><br>
+        <input type="text" id="Horizon" name="Horizon" placeholder="e.g. 2 = two week prediction if set to weekly">
 
         <label for="StartDate">Start Date</label><br>
-        <input type="text" id="StartDate" name="StartDate">
+        <input type="text" id="StartDate" name="StartDate" placeholder = "*Optional*">
 
         <label for="EndDate">End Date</label><br>
-        <input type="text" id="EndDate" name="EndDate">
+        <input type="text" id="EndDate" name="EndDate" placeholder = "*Optional*">
 
         <p id="error"></p>
         <button type="button" onclick="showInputs()">Submit</button>

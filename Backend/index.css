@@ -1,5 +1,3 @@
-/* Bodoni MT is installed with Microsoft Office (Windows/Mac) and can't be loaded from the web.
-   Bodoni Moda is a close Google Font used on computers that don't have it (needs internet). */
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&display=swap');
 
 :root {
@@ -26,7 +24,7 @@ html {
 
 body {
     font-family: "Daytona", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-    font-size: 1.05rem;     /* Bodoni's thin strokes read small, so go slightly larger */
+    font-size: 1.05rem;     
     color: var(--ink);
     line-height: 1.5;
     max-width: 400px;
@@ -123,7 +121,6 @@ button:disabled {
     color: var(--down);
 }
 
-/* login.html sets its own inline green, which is hard to read on dark */
 #message {
     color: var(--up) !important;
 }
@@ -178,6 +175,71 @@ dialog::backdrop {
 .ts-list li.ts-empty { color: var(--muted); cursor: default; }
 .ts-list li.ts-empty:hover { background: none; }
 
-/* Orange touches */
+/* Orange accents */
 ::selection { background: rgba(245, 154, 61, 0.35); }
 .ts-list li[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--orange); }
+
+/* Home page: title and links on top, one picture in each bottom corner */
+body.home {
+    max-width: 1400px;
+}
+
+.home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "main main"
+        "left right";
+    gap: 32px;
+    --inset: clamp(0px, 10vw, 175px);  
+    --lift: clamp(0px, 9vh, 90px);   
+    min-height: calc(100vh - 80px);   
+}
+
+.home-main {
+    grid-area: main;
+    width: 100%;
+    max-width: 400px;
+    justify-self: center;
+}
+
+.home-side {
+    align-self: end;
+    width: calc(100% - var(--inset));
+    max-width: 460px;
+    margin: 0 0 var(--lift);
+}
+.home-layout > .home-side:first-child { grid-area: left;  justify-self: start; margin-left: var(--inset); }
+.home-layout > .home-side:last-child  { grid-area: right; justify-self: end;   margin-right: var(--inset); }
+
+.home-side img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;   
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+@media (max-width: 960px) {
+    .home-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "main"
+            "left"
+            "right";
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 0;
+        --inset: 0px;
+        --lift: 0px;
+    }
+    .home-side,
+    .home-layout > .home-side:first-child,
+    .home-layout > .home-side:last-child {
+        max-width: none;
+        justify-self: stretch;
+    }
+}

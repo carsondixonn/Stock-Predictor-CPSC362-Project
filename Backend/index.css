@@ -1,5 +1,6 @@
-/* Needs internet for the font; falls back to system fonts if offline */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+/* Bodoni MT is installed with Microsoft Office (Windows/Mac) and can't be loaded from the web.
+   Bodoni Moda is a close Google Font used on computers that don't have it (needs internet). */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&display=swap');
 
 :root {
     color-scheme: dark;
@@ -12,6 +13,8 @@
     --muted: #9499a6;       /* secondary text */
     --accent: #7a9cec;      /* links, primary buttons */
     --accent-hover: #94b0f2;
+    --orange: #f59a3d;      /* primary buttons, highlights */
+    --orange-hover: #ffb468;
     --chart: #c3cce2;       /* price history line */
     --up: #3ddc97;
     --down: #ff6b78;
@@ -22,7 +25,8 @@ html {
 }
 
 body {
-    font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    font-family: "Daytona", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    font-size: 1.05rem;     /* Bodoni's thin strokes read small, so go slightly larger */
     color: var(--ink);
     line-height: 1.5;
     max-width: 400px;
@@ -37,6 +41,17 @@ h1 {
     line-height: 1.2;
 }
 
+/* Short orange rule under page titles */
+h1::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 8px;
+    background: var(--orange);
+    border-radius: 2px;
+}
+
 h2 {
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -47,7 +62,7 @@ a {
     text-decoration: none;
 }
 a:hover {
-    color: var(--accent-hover);
+    color: var(--orange-hover);
     text-decoration: underline;
 }
 
@@ -83,7 +98,7 @@ input::placeholder {
 input:focus,
 select:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--orange);
 }
 
 button {
@@ -92,12 +107,12 @@ button {
     padding: 8px 16px;
     cursor: pointer;
     color: var(--bg);
-    background: var(--accent);
+    background: var(--orange);
     border: none;
     border-radius: 8px;
 }
 button:hover {
-    background: var(--accent-hover);
+    background: var(--orange-hover);
 }
 button:disabled {
     cursor: not-allowed;
@@ -162,3 +177,7 @@ dialog::backdrop {
 .ts-list li[aria-selected="true"] span { color: var(--ink); }
 .ts-list li.ts-empty { color: var(--muted); cursor: default; }
 .ts-list li.ts-empty:hover { background: none; }
+
+/* Orange touches */
+::selection { background: rgba(245, 154, 61, 0.35); }
+.ts-list li[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--orange); }

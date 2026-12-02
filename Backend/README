@@ -10,8 +10,12 @@ py -m pip install "pwdlib[argon2]"
 Once installed, go to command prompt and navigate to the path that has model.py. Then, run this command: uvicorn model:app --reload
 Once running, click the local host link that comes up. Then add /docs to the end of it to get to the fastAPI.
 
-
-
+Login
+- Have user go to the login page and create an account if they haven't done so already
+- Creating an account requires the user to input their chosen username, email, and password
+- Once account has been created, the user can then go back to the login page and input their username and password 
+- Logging in allows the user to access the portfolio page 
+- If the user wants to log out, they can go back to the homepage and click "logout"
 
 
 

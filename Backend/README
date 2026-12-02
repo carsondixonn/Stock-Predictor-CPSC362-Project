@@ -17,10 +17,11 @@ Login
 - Logging in allows the user to access the portfolio page 
 - If the user wants to log out, they can go back to the homepage and click "logout"
 
-
-
 Prediction Model
 - Have user input TIKR symbol ex AMD, NVDA, TSLA
 - User can have an option of how long to predict ahead based on the interval of either 1 month, 1 day, 1 week, or 1 year
 - User has an option of a horizon, user can input a number and predict a precise day or week based of number for example if user inputs 2 user can predict 2 days, weeks, month, or year.
 - User can input a start or end date, for example 01/21/2014 to pick and choose certain dates to start pulling information from if they want to choose speciifc time to predict
+
+Portfolio
+-

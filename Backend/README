@@ -24,4 +24,7 @@ Login
 - If the user wants to log out, they can go back to the homepage and click "logout"
 
 Portfolio
--
+- Have user input TIKR symbol ex AMD, NVDA, TSLA or company's name.
+- User can have an option of how long to predict ahead based on the interval of either 1 month, 1 day, 1 week, or 3 months.
+- Clicking on the plus button will allow you to add any number of stocks to your portfolio and you can add the price you bought it at
+- Model will give predicted price, graphs will represent current price with an interval of 30 days.

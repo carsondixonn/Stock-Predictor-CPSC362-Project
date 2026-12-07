@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <p><a href="index.html">&larr; Home</a></p>
+
+    <div id="Login">
+        <h1 id="formTitle">Log In</h1>
+
+        <form id="LoginPage">
+            <label for="Username">Username</label><br>
+            <input type="text" id="Username" name="Username" autocomplete="username"><br>
+            <br>
+
+            <div id="emailRow" style="display: none;">
+                <label for="Email">Email</label><br>
+                <input type="text" id="Email" name="Email" autocomplete="email"><br>
+                <br>
+            </div>
+
+            <label for="Password">Password</label><br>
+            <input type="password" id="Password" name="Password" autocomplete="current-password"><br>
+            <br>
+
+            <p id="message" style="color: green;"></p>
+            <p id="error"></p>
+            <button type="submit" id="submitBtn">Log in</button>
+        </form>
+
+        <p>
+            <span id="toggleText">Don't have an account?</span>
+            <a href="#" id="toggleLink">Create one</a>
+        </p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        let mode = "login"; // "login" or "register"
+
+        const errorEl = document.getElementById("error");
+        const messageEl = document.getElementById("message");
+
+        function setMode(newMode) {
+            mode = newMode;
+            const isLogin = mode === "login";
+            document.getElementById("formTitle").textContent = isLogin ? "Log In" : "Create Account";
+            document.getElementById("submitBtn").textContent = isLogin ? "Log in" : "Create account";
+            document.getElementById("toggleText").textContent = isLogin ? "Don't have an account?" : "Already have an account?";
+            document.getElementById("toggleLink").textContent = isLogin ? "Create one" : "Log in";
+            document.getElementById("emailRow").style.display = isLogin ? "none" : "block";
+            errorEl.textContent = "";
+            messageEl.textContent = "";
+        }
+
+        document.getElementById("toggleLink").addEventListener("click", (e) => {
+            e.preventDefault();
+            setMode(mode === "login" ? "register" : "login");
+        });
+
+        async function registerAccount() {
+            const username = document.getElementById("Username").value.trim();
+            const email    = document.getElementById("Email").value.trim();
+            const password = document.getElementById("Password").value;
+
+            if (!username || !email || !password) {
+                errorEl.textContent = "Please fill in username, email, and password.";
+                return;
+            }
+
+            try {
+                const res = await fetch("/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, email, password })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.detail || "Registration failed.");
+                }
+
+                // Send them back to the login form to sign in themselves
+                setMode("login");
+                document.getElementById("Password").value = "";
+                document.getElementById("Email").value = "";
+                messageEl.textContent = "Account created! Please log in.";
+            } catch (err) {
+                errorEl.textContent = err.message;
+            }
+        }
+
+        async function loginAccount() {
+            const username = document.getElementById("Username").value.trim();
+            const password = document.getElementById("Password").value;
+
+            if (!username || !password) {
+                errorEl.textContent = "Please enter your username and password.";
+                return;
+            }
+
+            try {
+                const res = await fetch("/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.detail || "Login failed.");
+                }
+
+                setUser({ id: data.id, username: data.username, email: data.email });
+                window.location.href = "index.html"; // back to the home page
+            } catch (err) {
+                errorEl.textContent = err.message;
+            }
+        }
+
+        document.getElementById("LoginPage").addEventListener("submit", (e) => {
+            e.preventDefault();
+            errorEl.textContent = "";
+            messageEl.textContent = "";
+            if (mode === "register") {
+                registerAccount();
+            } else {
+                loginAccount();
+            }
+        });
+    </script>
+</body>
+</html>
